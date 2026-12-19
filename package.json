@@ -8,7 +8,14 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon server.js",
     "server1": "nodemon server1.js",
-    "server2": "nodemon server2.js"
+    "server2": "nodemon server2.js",
+    "server3": "nodemon server3.js",
+    "server4": "nodemon server4.js",
+    "server5": "nodemon server5.js",
+    "server6": "nodemon server6.js",
+    "server7": "nodemon server7.js",
+    "server8": "nodemon server8.js",
+    "server9": "nodemon server9.js"
   },
   "repository": {
     "type": "git",

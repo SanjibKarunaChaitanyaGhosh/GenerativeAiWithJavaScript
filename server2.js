@@ -13,5 +13,3 @@ let userInput = readline.question("What is TypeScript")
 console.log(userInput)
 
 readline.close()
-
-
