@@ -1,5 +1,4 @@
 import { ChatGroq } from "@langchain/groq"
-import { log } from "console"
 import 'dotenv/config'
 
 const llm = new ChatGroq({
@@ -9,4 +8,4 @@ const llm = new ChatGroq({
 
 const aiMsg = await llm.invoke('I love programming')
 
-console.log(aiMsg)
+console.log(aiMsg.content)
