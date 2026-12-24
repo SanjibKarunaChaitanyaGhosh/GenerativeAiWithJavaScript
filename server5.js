@@ -13,35 +13,31 @@ const llm = new ChatGroq({
     apiKey: process.env.GROQ_API_KEY,
 })
 
+const MAX_HISTORY = 10; // Keep last 10 messages (5 turns)
+
 const messages = [
     ["system", "You are a helpful assistant."],
 ]
 
 while (true) {
-    const userInput = await readline.question("Enter your message here : ")
+    const userInput = await readline.question("Enter your message here : ");
 
     if (userInput.trim().toLowerCase() === "exit") {
-        break
+        break;
     }
 
-    messages.push(["human", userInput])
+    messages.push(["human", userInput]);
 
-    const stream = await llm.stream(messages)
-    let fullReply = ""
+    // Always keep index 0 (system prompt) + the most recent messages
+    const recentMessages = [
+        messages[0],
+        ...messages.slice(-MAX_HISTORY)
+    ];
 
-    for await (const chunk of stream) {
-        const text = typeof chunk.content === "string" ? chunk.content : ""
-        stdout.write(text)
-        fullReply += text
-    }
+    const response = await llm.invoke(recentMessages);
 
-    stdout.write("\n")
-    messages.push(["ai", fullReply])
+    messages.push(["ai", response.content]);
+    console.log(response.content);
 }
 
 readline.close()
-
-
-// streaming output
-
-// Replace await llm.invoke(messages) with for await (const chunk of await llm.stream(messages)), write each chunk to stdout, and collect the chunks into fullReply so your multi - turn messages array still saves the full answer.
