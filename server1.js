@@ -6,6 +6,6 @@ const llm = new ChatGroq({
     apiKey: process.env.GROQ_API_KEY,
 })
 
-const aiMsg = await llm.invoke('I love programming')
+const aiMsg = await llm.invoke('I love programming, and you ?')
 
 console.log(aiMsg.content)

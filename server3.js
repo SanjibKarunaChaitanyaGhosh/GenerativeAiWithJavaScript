@@ -15,7 +15,11 @@ const llm = new ChatGroq({
 
 
 while (true) {
-    let userInput =await readline.question("Enter your message here : ")
+    let userInput = await readline.question("Enter your message here : ")
+    
+    if (userInput.trim().toLowerCase() === "exit") {
+        break
+    }
 
     // Pass a string or an array of messages — NOT an object
     const response = await llm.invoke([
@@ -23,11 +27,8 @@ while (true) {
         ["human", userInput],
     ])
 
-    if (userInput.trim().toLowerCase() === "exit") {
-        break
-    }
 
-    console.log(response)
+    console.log(response.content)
 }
 
 readline.close()

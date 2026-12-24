@@ -1,4 +1,3 @@
-import { ChatGroq } from '@langchain/groq'
 import rl from 'readline/promises'
 import 'dotenv/config'
 import { stdin, stdout } from 'process'
@@ -8,8 +7,11 @@ const readline = rl.createInterface({
     output: stdout,
 })
 
-let userInput = readline.question("What is TypeScript")
-
-console.log(userInput)
-
-readline.close()
+try {
+    // Use 'await' to pause execution until the user presses Enter
+    const userInput = await readline.question('What is TypeScript? ');
+    console.log('You entered:', userInput);
+    
+} finally {
+    readline.close();
+}
